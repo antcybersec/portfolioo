@@ -127,7 +127,19 @@ export const DATA = {
     },
   },
 
-  work: [] satisfies WorkItem[],
+  work: [
+    {
+      company: "Stealth Startup (EdTech)",
+      title: "Founding Engineer · Greater Noida, Remote",
+      logoUrl: "",
+      start: "Apr 2026",
+      end: "Oct 2026",
+      highlights: [
+        "Managed core operations and led the team: set priorities, coordinated delivery and kept launches on track.",
+        "Owned the platform's system architecture, backend services and cloud infrastructure end to end.",
+      ],
+    },
+  ] satisfies WorkItem[],
 
   education: [
     {
@@ -343,7 +355,7 @@ export const DATA = {
       logoUrl: "/logos/kubernetes.png",
       icon: undefined,
       description:
-        "18 merged PRs in core Kubernetes across SIG Node, SIG Scheduling, SIG Auth, and SIG Architecture: client-go races, serving certificates, apiserver storage, and validation.",
+        "18 merged PRs in core Kubernetes across SIG Node, SIG Scheduling, SIG Auth, and SIG Architecture: serving certificates, apiserver storage, validation, and test races.",
       prs: [
         {
           title: "scheduler: avoid mutating package-level scheduledPodInfo in test",
@@ -370,20 +382,20 @@ export const DATA = {
             "Allowed callers to configure key algorithms for self-signed certificate generation in client-go.",
         },
         {
-          title: "Fix client-go data race in reflector / informer sync",
+          title: "test/client-go: fix data race in TestRequestMaxRetries",
           href: "https://github.com/kubernetes/kubernetes/pull/140410",
           number: "#140410",
           merged: "Sep 2026",
           description:
-            "Fixed a concurrent data race in client-go reflector state, improving stability across high-throughput informer watches.",
+            "Guarded a counter that the test's HTTP handler and cleanup loop shared across goroutines, so the test passes under -race.",
         },
         {
-          title: "Fix ServiceAccount storage correctness in apiserver",
+          title: "apiserver: build the pod-aware ServiceAccount storage exactly once",
           href: "https://github.com/kubernetes/kubernetes/pull/141892",
           number: "#141892",
           merged: "Sep 2026",
           description:
-            "Resolved an edge-case deduplication state bug in ServiceAccount storage representation in kube-apiserver.",
+            "kube-apiserver built ServiceAccount storage twice at startup and threw one away, costing an extra watch cache and etcd LIST. Now it is built once.",
         },
         {
           title: "Migrate PodSpec to declarative validation rules",
